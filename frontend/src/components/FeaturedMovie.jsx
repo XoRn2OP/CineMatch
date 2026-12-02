@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./FeaturedMovie.css";
+import getPosterUrl from "../services/posters";
 
 export default function FeaturedMovie({ movies = [] }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
@@ -34,9 +35,7 @@ export default function FeaturedMovie({ movies = [] }) {
     setSelectedIndex(nextIndex);
   };
 
-  const poster = movie.poster_path?.startsWith("/posters/")
-    ? movie.poster_path
-    : null;
+  const poster = getPosterUrl(movie.poster_path);
 
   const year = movie.release_date
     ? movie.release_date.substring(0, 4)

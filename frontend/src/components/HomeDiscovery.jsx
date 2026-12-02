@@ -8,6 +8,7 @@ import "./HomeDiscovery.css";
 import "../CineMatchGlass.css";
 import MovieCarousel from "./MovieCarousel";
 import FeaturedMovie from "./FeaturedMovie";
+import getPosterUrl from "../services/posters";
 
 // ==========================================
 // FEATURED MOVIE SEARCHES
@@ -44,9 +45,7 @@ const moods = [
 function MoviePoster({ movie }) {
   const [failed, setFailed] = useState(false);
 
-  const poster = movie?.poster_path?.startsWith("/posters/")
-    ? movie.poster_path
-    : null;
+  const poster = getPosterUrl(movie?.poster_path);
 
   return (
     <div className="home-discovery-poster">

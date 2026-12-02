@@ -2,13 +2,12 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "./MovieCarousel.css";
+import getPosterUrl from "../services/posters";
 
 function CarouselPoster({ movie }) {
   const [imageFailed, setImageFailed] = useState(false);
 
-  const poster = movie?.poster_path?.startsWith("/posters/")
-    ? movie.poster_path
-    : null;
+  const poster = getPosterUrl(movie?.poster_path);
 
   return (
     <div className="cinema-carousel-poster">

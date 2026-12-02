@@ -23,9 +23,9 @@ import "./CineMatchGlass.css";
 import "./ExploreExperience.css";
 import "./ExploreDropdown.css";
 import HomeDiscovery from "./components/HomeDiscovery";
+import getPosterUrl from "./services/posters";
 
-const localPoster = (path) =>
-  path?.startsWith("/posters/") ? path : null;
+
 
 
 // ==========================================
@@ -116,7 +116,7 @@ function Footer() {
 // ==========================================
 
 function Poster({ movie, className = "" }) {
-  const poster = localPoster(movie?.poster_path);
+  const poster = getPosterUrl(movie?.poster_path);
 
   return (
     <div className={`poster-frame ${className}`}>
