@@ -1,0 +1,1348 @@
+
+/* ==========================================================
+   CINEMATCH — EMERALD CRYSTAL GLASS
+   Full visual enhancement layer
+   Preserves existing layout, content and functionality
+========================================================== */
+
+/* ----------------------------------------------------------
+   1. GLASS DESIGN TOKENS
+---------------------------------------------------------- */
+
+:root {
+  --glass-tint: rgba(70, 151, 96, 0.12);
+  --glass-tint-strong: rgba(70, 151, 96, 0.20);
+  --glass-tint-light: rgba(151, 224, 168, 0.15);
+
+  --glass-edge: rgba(216, 255, 225, 0.34);
+  --glass-edge-bright: rgba(236, 255, 240, 0.62);
+
+  --glass-reflection: rgba(255, 255, 255, 0.20);
+  --glass-glow: rgba(83, 207, 126, 0.22);
+
+  --glass-blur: 28px;
+  --glass-shadow:
+    0 22px 55px rgba(0, 0, 0, 0.23),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+/* ----------------------------------------------------------
+   2. EMERALD ATMOSPHERE
+---------------------------------------------------------- */
+
+html {
+  background: #06170f !important;
+}
+
+body {
+  min-height: 100%;
+  position: relative;
+  isolation: isolate;
+  background: #071b12 !important;
+}
+
+/* Moving ambient light behind the entire website */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 18%,
+      rgba(77, 205, 126, 0.34),
+      transparent 27%
+    ),
+    radial-gradient(
+      ellipse at 82% 20%,
+      rgba(37, 155, 96, 0.28),
+      transparent 31%
+    ),
+    radial-gradient(
+      ellipse at 48% 57%,
+      rgba(117, 205, 137, 0.20),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 90% 88%,
+      rgba(31, 133, 82, 0.27),
+      transparent 28%
+    );
+
+  filter: blur(65px);
+  animation: emeraldAtmosphere 22s ease-in-out infinite alternate;
+}
+
+@keyframes emeraldAtmosphere {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(1%, 1%, 0) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(2%, 2%, 0) scale(1.09);
+  }
+}
+
+/* Additional soft light around the application */
+
+.app {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+/* ----------------------------------------------------------
+   3. REUSABLE GLASS SURFACE
+---------------------------------------------------------- */
+
+.site-header,
+.site-footer,
+.artwork-frame,
+.floating-note,
+.home-mood-card,
+.home-account-section,
+.auth-card,
+.empty-watchlist,
+.details-hero,
+.search-form,
+.page-search-form,
+.recommendation-input-wrap,
+.movie-card {
+  border: 1px solid var(--glass-edge);
+
+  backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+
+  box-shadow: var(--glass-shadow);
+
+  background-color: var(--glass-tint);
+}
+
+/* ----------------------------------------------------------
+   4. NAVIGATION — FLOATING GLASS
+---------------------------------------------------------- */
+
+.site-header {
+  position: relative;
+  z-index: 20;
+
+  background:
+    linear-gradient(
+      125deg,
+      rgba(139, 216, 155, 0.13),
+      rgba(16, 73, 43, 0.20) 48%,
+      rgba(5, 36, 23, 0.28)
+    ) !important;
+
+  border-color: rgba(221, 255, 228, 0.27);
+
+  backdrop-filter: blur(34px) saturate(185%);
+  -webkit-backdrop-filter: blur(34px) saturate(185%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 12px 38px rgba(0, 0, 0, 0.18),
+    0 0 24px rgba(73, 195, 117, 0.08);
+}
+
+/* ----------------------------------------------------------
+   5. HERO — KEEP TEXT FREE, NOT BOXED
+---------------------------------------------------------- */
+
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+/* The hero copy must remain unboxed */
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+
+  padding: 0 !important;
+  box-shadow: none !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  overflow: visible !important;
+}
+
+/* Preserve text visibility */
+
+.hero-copy h1,
+.hero-copy p,
+.hero-copy span,
+.hero-copy a {
+  position: relative;
+  z-index: 2;
+}
+
+/* Existing decorative glow elements */
+
+.hero-background-glow,
+.artwork-glow {
+  pointer-events: none;
+  filter: blur(45px);
+  opacity: 1;
+}
+
+.hero-background-glow {
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(87, 218, 135, 0.25),
+      rgba(41, 145, 85, 0.10) 45%,
+      transparent 72%
+    ) !important;
+}
+
+.artwork-glow {
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(112, 233, 151, 0.30),
+      rgba(47, 158, 91, 0.12) 48%,
+      transparent 72%
+    ) !important;
+}
+
+/* ----------------------------------------------------------
+   6. ARTWORK — CRYSTAL GLASS
+---------------------------------------------------------- */
+
+.artwork-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(202, 255, 213, 0.22),
+      rgba(105, 189, 125, 0.10) 35%,
+      rgba(29, 106, 61, 0.12) 70%,
+      rgba(7, 48, 28, 0.20)
+    ) !important;
+
+  border: 1px solid rgba(225, 255, 232, 0.48) !important;
+
+  border-radius: 22px;
+
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.35),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.15),
+    0 25px 65px rgba(0, 0, 0, 0.25),
+    0 0 42px rgba(80, 209, 125, 0.20);
+
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.artwork-frame:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--glass-edge-bright) !important;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.42),
+    0 30px 75px rgba(0, 0, 0, 0.28),
+    0 0 55px rgba(81, 222, 133, 0.26);
+}
+
+/* Inner reflective layer */
+
+.artwork-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.18),
+      transparent 30%,
+      transparent 72%,
+      rgba(143, 246, 166, 0.09)
+    );
+
+  border-radius: inherit;
+}
+
+/* Fine light streak */
+
+.artwork-frame::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 8%;
+  width: 78%;
+  height: 1px;
+  z-index: 3;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.78),
+    rgba(176, 245, 190, 0.35),
+    transparent
+  );
+}
+
+/* ----------------------------------------------------------
+   7. FLOATING NOTIFICATION — GLASS
+---------------------------------------------------------- */
+
+.floating-note {
+  position: relative;
+  z-index: 5;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(165, 231, 178, 0.22),
+      rgba(60, 150, 87, 0.15) 55%,
+      rgba(13, 68, 39, 0.24)
+    ) !important;
+
+  border: 1px solid rgba(229, 255, 234, 0.48) !important;
+
+  backdrop-filter: blur(30px) saturate(185%);
+  -webkit-backdrop-filter: blur(30px) saturate(185%);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.30),
+    0 18px 45px rgba(0, 0, 0, 0.24),
+    0 0 30px rgba(82, 211, 126, 0.18);
+}
+
+/* ----------------------------------------------------------
+   8. MOOD CARDS — TRANSLUCENT GLASS
+---------------------------------------------------------- */
+
+.home-mood-card,
+.home-account-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(164, 226, 174, 0.15),
+      rgba(49, 125, 70, 0.10) 52%,
+      rgba(8, 48, 27, 0.20)
+    ) !important;
+
+  border: 1px solid rgba(216, 255, 225, 0.30) !important;
+
+  backdrop-filter: blur(28px) saturate(175%);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.19),
+    0 18px 45px rgba(0, 0, 0, 0.19);
+
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.home-mood-card:hover,
+.home-account-section:hover {
+  transform: translateY(-5px);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(185, 245, 195, 0.22),
+      rgba(69, 151, 87, 0.16),
+      rgba(11, 58, 34, 0.24)
+    ) !important;
+
+  border-color: rgba(232, 255, 236, 0.50) !important;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.27),
+    0 24px 55px rgba(0, 0, 0, 0.25),
+    0 0 28px rgba(74, 204, 119, 0.15);
+}
+
+/* ----------------------------------------------------------
+   9. MOVIE CARDS
+---------------------------------------------------------- */
+
+.movie-card {
+  background: rgba(52, 117, 68, 0.12) !important;
+
+  border: 1px solid rgba(215, 255, 224, 0.23);
+
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.13),
+    0 16px 40px rgba(0, 0, 0, 0.20);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(224, 255, 231, 0.42);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.20),
+    0 23px 48px rgba(0, 0, 0, 0.26),
+    0 0 25px rgba(78, 203, 121, 0.13);
+}
+
+/* Keep movie posters sharp and cinematic */
+
+.movie-poster img,
+.cinema-carousel-poster img,
+.home-discovery-poster img {
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.45s ease;
+}
+
+.movie-card:hover img,
+.cinema-carousel-link:hover img,
+.home-film-link:hover img {
+  filter: saturate(1.08) brightness(1.04);
+}
+
+/* ----------------------------------------------------------
+   10. SEARCH BARS — LIQUID GLASS
+---------------------------------------------------------- */
+
+.search-form,
+.page-search-form,
+.recommendation-input-wrap {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(171, 233, 185, 0.19),
+      rgba(59, 135, 77, 0.13) 48%,
+      rgba(8, 47, 28, 0.22)
+    ) !important;
+
+  border: 1px solid rgba(224, 255, 231, 0.40) !important;
+
+  backdrop-filter: blur(30px) saturate(185%);
+  -webkit-backdrop-filter: blur(30px) saturate(185%);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.12),
+    0 12px 35px rgba(0, 0, 0, 0.20),
+    0 0 24px rgba(78, 205, 123, 0.13);
+
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Reflective sheen */
+
+.search-form::before,
+.page-search-form::before,
+.recommendation-input-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  pointer-events: none;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16),
+    transparent 34%,
+    transparent 75%,
+    rgba(139, 236, 159, 0.10)
+  );
+}
+
+.search-form > *,
+.page-search-form > *,
+.recommendation-input-wrap > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Search inputs remain transparent */
+
+.search-form input,
+.page-search-form input,
+.recommendation-input-wrap input {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #effff2 !important;
+  box-shadow: none !important;
+}
+
+.search-form input::placeholder,
+.page-search-form input::placeholder,
+.recommendation-input-wrap input::placeholder {
+  color: rgba(224, 246, 229, 0.65) !important;
+}
+
+/* Focused glass */
+
+.search-form:focus-within,
+.page-search-form:focus-within,
+.recommendation-input-wrap:focus-within {
+  border-color: rgba(236, 255, 240, 0.72) !important;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.30),
+    0 0 0 3px rgba(95, 207, 130, 0.09),
+    0 0 34px rgba(76, 212, 127, 0.22),
+    0 16px 40px rgba(0, 0, 0, 0.22);
+}
+
+/* ----------------------------------------------------------
+   11. BUTTONS — GLOSSY EMERALD
+---------------------------------------------------------- */
+
+.primary-link-button,
+.closing-button,
+.search-form button,
+.page-search-form button,
+.recommendation-input-wrap button {
+  border: 1px solid rgba(229, 255, 235, 0.48) !important;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(151, 229, 168, 0.85),
+      rgba(51, 155, 88, 0.82)
+    ) !important;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.36),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.12),
+    0 8px 24px rgba(0, 0, 0, 0.19),
+    0 0 20px rgba(78, 205, 123, 0.16);
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.primary-link-button:hover,
+.closing-button:hover,
+.search-form button:hover,
+.page-search-form button:hover,
+.recommendation-input-wrap button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.44),
+    0 12px 30px rgba(0, 0, 0, 0.22),
+    0 0 28px rgba(80, 218, 130, 0.24);
+}
+
+/* ----------------------------------------------------------
+   12. FOOTER — TRANSPARENT GLASS
+---------------------------------------------------------- */
+
+.site-footer {
+  background: rgba(8, 39, 24, 0.26) !important;
+  border-top: 1px solid rgba(219, 255, 227, 0.20);
+
+  backdrop-filter: blur(30px) saturate(170%);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 -10px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* ----------------------------------------------------------
+   13. OTHER PAGE SURFACES
+---------------------------------------------------------- */
+
+.auth-card,
+.empty-watchlist,
+.details-hero {
+  background: rgba(48, 113, 66, 0.13) !important;
+
+  border: 1px solid rgba(218, 255, 226, 0.30);
+
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+
+  box-shadow: var(--glass-shadow);
+}
+
+/* Remove solid section backgrounds where safe */
+
+.home-discovery,
+.home-page,
+.inner-page,
+.discovery-section,
+.closing-section {
+  background-color: transparent !important;
+}
+
+/* ----------------------------------------------------------
+   14. SMALL INTERACTION DETAILS
+---------------------------------------------------------- */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(178, 245, 192, 0.82);
+  outline-offset: 4px;
+}
+
+.cinema-carousel-controls button {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ----------------------------------------------------------
+   15. RESPONSIVE GLASS
+---------------------------------------------------------- */
+
+@media (max-width: 750px) {
+  :root {
+    --glass-blur: 18px;
+  }
+
+  .site-header,
+  .site-footer,
+  .artwork-frame,
+  .floating-note,
+  .home-mood-card,
+  .movie-card,
+  .auth-card {
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+  }
+
+  .home-mood-card:hover,
+  .movie-card:hover {
+    transform: none;
+  }
+}
+
+/* ----------------------------------------------------------
+   16. ACCESSIBILITY
+---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+
+  .artwork-frame,
+  .movie-card,
+  .home-mood-card,
+  .primary-link-button,
+  .closing-button {
+    transition: none !important;
+  }
+}
+
+/* =====================================================
+   CINEMATCH — ULTRA EMERALD LIQUID GLASS REFINEMENT
+   Targets the actual CineMatch homepage components
+===================================================== */
+
+/* Ambient environment: visible emerald light behind glass */
+
+.app {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+.app::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse at 12% 18%,
+      rgba(105, 237, 151, .30), transparent 28%),
+    radial-gradient(ellipse at 82% 22%,
+      rgba(39, 175, 111, .26), transparent 30%),
+    radial-gradient(ellipse at 55% 75%,
+      rgba(154, 222, 153, .20), transparent 33%),
+    radial-gradient(ellipse at 95% 90%,
+      rgba(36, 137, 85, .25), transparent 28%);
+
+  filter: blur(35px);
+  animation: cmLiquidLight 18s ease-in-out infinite alternate;
+}
+
+@keyframes cmLiquidLight {
+  from { transform: scale(1) translate3d(-1%, 0, 0); }
+  to { transform: scale(1.12) translate3d(1%, 1%, 0); }
+}
+
+/* Keep real page content above ambient light */
+.app > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header: translucent crystal */
+.site-header {
+  background: rgba(11, 43, 27, .22) !important;
+  border-bottom: 1px solid rgba(224, 255, 231, .32) !important;
+  backdrop-filter: blur(38px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(190%) !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.23),
+    0 12px 38px rgba(0,0,0,.18),
+    0 0 30px rgba(80,215,128,.12) !important;
+}
+
+/* Hero must remain text-first, not a boxed card */
+.hero-section {
+  background: transparent !important;
+}
+
+.hero-copy {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+/* Rich emerald light behind the artwork */
+.hero-background-glow,
+.artwork-glow {
+  opacity: 1 !important;
+  filter: blur(45px) !important;
+  pointer-events: none;
+}
+
+.hero-background-glow {
+  background: radial-gradient(
+    ellipse,
+    rgba(90, 225, 139, .27),
+    rgba(36, 151, 86, .12) 48%,
+    transparent 75%
+  ) !important;
+}
+
+.artwork-glow {
+  background: radial-gradient(
+    ellipse,
+    rgba(110, 241, 157, .38),
+    rgba(47, 167, 96, .15) 45%,
+    transparent 75%
+  ) !important;
+}
+
+/* Main crystal panel */
+.artwork-frame {
+  background:
+    linear-gradient(
+      140deg,
+      rgba(205,255,215,.24),
+      rgba(111,202,135,.10) 38%,
+      rgba(30,118,67,.10) 72%,
+      rgba(4,45,25,.18)
+    ) !important;
+
+  border: 1px solid rgba(231,255,236,.58) !important;
+  backdrop-filter: blur(34px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(200%) !important;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.45),
+    inset 0 -2px 5px rgba(0,0,0,.14),
+    0 25px 70px rgba(0,0,0,.28),
+    0 0 45px rgba(75,220,127,.24) !important;
+}
+
+/* Glossy reflection on the artwork */
+.artwork-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255,255,255,.24),
+      transparent 24%,
+      transparent 68%,
+      rgba(166,255,186,.12)
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.10),
+      transparent 35%
+    );
+}
+
+/* Floating notification */
+.floating-note {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(197,255,208,.25),
+      rgba(75,166,99,.16) 55%,
+      rgba(9,68,37,.24)
+    ) !important;
+
+  border: 1px solid rgba(235,255,239,.58) !important;
+
+  backdrop-filter: blur(34px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(200%) !important;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.38),
+    0 18px 48px rgba(0,0,0,.25),
+    0 0 35px rgba(91,224,135,.22) !important;
+}
+
+/* Mood cards */
+.home-mood-card {
+  background: rgba(104,174,116,.105) !important;
+  border: 1px solid rgba(223,255,229,.38) !important;
+
+  backdrop-filter: blur(30px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(185%) !important;
+
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.25),
+    0 18px 42px rgba(0,0,0,.19) !important;
+}
+
+.home-mood-card:hover {
+  background: rgba(131,205,143,.19) !important;
+  border-color: rgba(238,255,241,.65) !important;
+  transform: translateY(-6px);
+}
+
+/* Film collection cards */
+.home-film-card,
+.home-spotlight-section,
+.home-account-section,
+.home-feature,
+.closing-section {
+  background: rgba(70,139,84,.075) !important;
+  border: 1px solid rgba(213,255,222,.24) !important;
+
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.15),
+    0 20px 48px rgba(0,0,0,.15);
+}
+
+/* Film posters remain sharp */
+.home-discovery-poster img,
+.cinema-carousel-poster img,
+.featured-poster-frame img {
+  filter: saturate(1.05);
+}
+
+/* Search bars */
+.search-form,
+.page-search-form,
+.recommendation-input-wrap {
+  background: rgba(94,160,108,.13) !important;
+  border: 1px solid rgba(229,255,235,.48) !important;
+
+  backdrop-filter: blur(34px) saturate(195%) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(195%) !important;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.30),
+    0 14px 38px rgba(0,0,0,.20),
+    0 0 28px rgba(81,210,125,.16) !important;
+}
+
+/* Footer */
+.site-footer {
+  background: rgba(8,39,23,.25) !important;
+  backdrop-filter: blur(32px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  border-top: 1px solid rgba(222,255,230,.25);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .app::after {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   CINEMATCH — GLOBAL GLASS DESIGN SYSTEM
+   All routes: Home, Explore, For You, Watchlist,
+   Movie Details, Login and Register
+===================================================== */
+
+/* Shared ambient background across every route */
+
+html,
+body {
+  min-height: 100%;
+  background: #071a11 !important;
+}
+
+.app {
+  min-height: 100vh;
+  color: #edf8ef;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(67, 190, 108, .20), transparent 35%),
+    radial-gradient(ellipse at 88% 30%, rgba(25, 143, 83, .17), transparent 36%),
+    radial-gradient(ellipse at 50% 95%, rgba(110, 190, 116, .12), transparent 40%),
+    linear-gradient(145deg, #081b12, #0b2418 55%, #07180f) !important;
+}
+
+/* Shared glass surface recipe */
+
+:root {
+  --cm-surface: rgba(126, 190, 137, .095);
+  --cm-surface-hover: rgba(151, 220, 162, .15);
+  --cm-edge: rgba(225, 255, 230, .30);
+  --cm-edge-strong: rgba(235, 255, 239, .48);
+  --cm-glass-shadow:
+    inset 0 1px 1px rgba(255,255,255,.20),
+    0 20px 55px rgba(0,0,0,.22);
+}
+
+/* Inner pages get the same atmospheric background */
+
+.inner-page,
+.details-page,
+.home-page,
+.home-discovery {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+/* Glass panels on inner pages */
+
+.page-search-form,
+.empty-watchlist,
+.details-hero,
+.auth-card,
+.recommendations-section,
+.recommendation-input-wrap,
+.search-form {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(190, 245, 198, .14),
+      rgba(75, 151, 91, .075) 48%,
+      rgba(10, 55, 29, .20)
+    ) !important;
+
+  border: 1px solid var(--cm-edge) !important;
+  border-radius: 20px !important;
+
+  backdrop-filter: blur(32px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+
+  box-shadow: var(--cm-glass-shadow) !important;
+}
+
+/* Movie detail page */
+
+.details-hero {
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(
+      125deg,
+      rgba(125, 200, 139, .17),
+      rgba(13, 53, 30, .35)
+    ) !important;
+}
+
+.details-meta span,
+.details-extra > div {
+  background: rgba(169, 224, 174, .10) !important;
+  border: 1px solid rgba(226, 255, 230, .20);
+  border-radius: 10px;
+  backdrop-filter: blur(16px);
+}
+
+/* Watchlist empty state */
+
+.empty-watchlist {
+  padding: 48px;
+  text-align: center;
+}
+
+/* Glass footer on every page */
+
+.site-footer {
+  background: rgba(7, 35, 19, .32) !important;
+  border-top: 1px solid rgba(225,255,230,.22) !important;
+  backdrop-filter: blur(30px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(175%) !important;
+}
+
+/* =====================================================
+   NAVIGATION — LARGER AND MORE VISIBLE
+===================================================== */
+
+.site-header {
+  min-height: 82px;
+  padding: 0 clamp(24px, 6vw, 90px) !important;
+  background: rgba(8, 43, 23, .38) !important;
+  border-bottom: 1px solid rgba(230,255,234,.34) !important;
+
+  backdrop-filter: blur(34px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(190%) !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.17),
+    0 12px 40px rgba(0,0,0,.20) !important;
+}
+
+.brand {
+  font-size: 25px !important;
+  letter-spacing: -1.3px;
+}
+
+.main-nav {
+  gap: clamp(8px, 1.4vw, 22px) !important;
+}
+
+.main-nav a {
+  padding: 12px 17px !important;
+  border: 1px solid transparent;
+  border-radius: 12px !important;
+
+  color: rgba(235, 250, 238, .78) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: .1px;
+
+  transition: all .28s ease !important;
+}
+
+.main-nav a:hover {
+  color: #fff !important;
+  background: rgba(196,255,205,.10) !important;
+  border-color: rgba(228,255,233,.24);
+  transform: translateY(-2px);
+}
+
+.main-nav a.active {
+  color: #fff !important;
+  background: rgba(183,255,194,.16) !important;
+  border: 1px solid rgba(232,255,236,.42) !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.20),
+    0 5px 22px rgba(70,190,103,.12);
+}
+
+/* Sign in and Join */
+
+.header-account {
+  gap: 12px !important;
+  min-width: 205px;
+}
+
+.account-action,
+.account-register {
+  min-height: 42px;
+  padding: 0 19px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: 1px !important;
+  text-decoration: none !important;
+
+  transition:
+    transform .25s ease,
+    background .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease !important;
+}
+
+.account-action {
+  color: #effff1 !important;
+  background: rgba(196,255,205,.09) !important;
+  border: 1px solid rgba(229,255,234,.28) !important;
+}
+
+.account-register {
+  color: #092516 !important;
+  background: linear-gradient(135deg, #c4f3c9, #78d995) !important;
+  border: 1px solid rgba(238,255,240,.8) !important;
+
+  box-shadow:
+    0 7px 24px rgba(83,210,119,.23),
+    inset 0 1px 0 rgba(255,255,255,.65);
+}
+
+.account-action:hover,
+.account-register:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(72,205,111,.25);
+}
+
+/* =====================================================
+   BUTTONS — CLEARER, BIGGER, PREMIUM
+===================================================== */
+
+.primary-link-button,
+.closing-button,
+.auth-submit,
+.search-form button,
+.recommendation-input-wrap button,
+.page-search-form button {
+  min-height: 49px !important;
+  padding: 0 24px !important;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(234,255,237,.65) !important;
+  border-radius: 12px !important;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(178,244,188,.96),
+      rgba(71,174,105,.96)
+    ) !important;
+
+  color: #092416 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: .15px !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.65),
+    0 8px 24px rgba(53,173,91,.22) !important;
+
+  transition:
+    transform .28s cubic-bezier(.2,.8,.2,1),
+    box-shadow .28s ease,
+    filter .28s ease !important;
+}
+
+.primary-link-button:hover,
+.closing-button:hover,
+.auth-submit:hover:not(:disabled),
+.search-form button:hover:not(:disabled),
+.recommendation-input-wrap button:hover:not(:disabled) {
+  transform: translateY(-3px) !important;
+  filter: brightness(1.08);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.75),
+    0 13px 32px rgba(62,205,108,.32),
+    0 0 25px rgba(110,232,143,.16) !important;
+}
+
+.primary-link-button:active,
+.closing-button:active,
+.auth-submit:active {
+  transform: translateY(-1px) scale(.98) !important;
+}
+
+/* Secondary buttons */
+
+.featured-another-button,
+.back-button,
+.watchlist-remove,
+.discovery-chip {
+  border: 1px solid rgba(226,255,232,.30) !important;
+  background: rgba(132,195,142,.11) !important;
+  color: #e9f9ec !important;
+  border-radius: 12px !important;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  transition: all .25s ease !important;
+}
+
+.featured-another-button:hover,
+.back-button:hover,
+.discovery-chip:hover:not(:disabled) {
+  background: rgba(177,245,188,.19) !important;
+  border-color: rgba(236,255,239,.55) !important;
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   LOGIN / REGISTER — BETTER VISIBILITY
+===================================================== */
+
+.auth-card {
+  width: min(100% - 36px, 510px) !important;
+  padding: clamp(30px, 5vw, 52px) !important;
+  border-radius: 24px !important;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(183,241,191,.17),
+      rgba(55,125,72,.10) 48%,
+      rgba(6,43,23,.35)
+    ) !important;
+
+  border: 1px solid rgba(232,255,235,.46) !important;
+
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.27),
+    0 30px 85px rgba(0,0,0,.32),
+    0 0 45px rgba(83,210,119,.10) !important;
+
+  backdrop-filter: blur(38px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(185%) !important;
+}
+
+.auth-field label {
+  font-size: 11px !important;
+  letter-spacing: 1.4px !important;
+}
+
+.auth-field input {
+  min-height: 54px !important;
+  padding: 0 17px !important;
+  border-radius: 11px !important;
+  border: 1px solid rgba(225,255,231,.30) !important;
+
+  background: rgba(3,25,13,.34) !important;
+  color: white !important;
+  font-size: 14px !important;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.auth-field input:focus {
+  border-color: rgba(180,255,194,.8) !important;
+  box-shadow: 0 0 0 4px rgba(104,220,131,.12);
+}
+
+.auth-submit {
+  width: 100%;
+  min-height: 55px !important;
+  margin-top: 12px !important;
+  font-size: 13px !important;
+}
+
+.auth-switch {
+  font-size: 13px !important;
+  line-height: 1.8;
+}
+
+.auth-switch a {
+  color: #baf3c4 !important;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Responsive navigation */
+
+@media (max-width: 750px) {
+  .site-header {
+    padding: 13px 5% !important;
+  }
+
+  .main-nav {
+    gap: 6px !important;
+  }
+
+  .main-nav a {
+    padding: 10px 12px !important;
+    font-size: 12px !important;
+  }
+
+  .header-account {
+    min-width: auto;
+  }
+
+  .account-action,
+  .account-register {
+    min-height: 38px;
+    padding: 0 12px !important;
+    font-size: 10px !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .brand {
+    font-size: 21px !important;
+  }
+
+  .main-nav a {
+    padding: 9px 8px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

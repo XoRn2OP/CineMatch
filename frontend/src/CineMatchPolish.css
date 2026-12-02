@@ -1,0 +1,555 @@
+
+/* =====================================================
+   CINEMATCH — EMERALD CINEMA / PREMIUM VISUAL UPGRADE
+   Loads after App.css. Existing functionality untouched.
+   ===================================================== */
+
+:root {
+  --cm-glass: rgba(25, 48, 39, 0.72);
+  --cm-glass-border: rgba(172, 218, 187, 0.16);
+  --cm-glow: rgba(69, 171, 127, 0.18);
+  --cm-deep-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+}
+
+/* Global atmosphere */
+
+html {
+  scroll-padding-top: 90px;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(35, 105, 77, 0.12), transparent 32%),
+    radial-gradient(ellipse at 92% 55%, rgba(28, 83, 66, 0.09), transparent 35%),
+    #101b19;
+}
+
+.app {
+  background:
+    radial-gradient(ellipse at 75% 0%, rgba(47, 132, 96, 0.11), transparent 34%),
+    radial-gradient(ellipse at 0% 70%, rgba(40, 103, 79, 0.07), transparent 32%),
+    var(--background);
+}
+
+/* Subtle cinematic texture */
+
+.app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+
+/* Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  border-bottom-color: rgba(164, 211, 180, 0.12);
+  background: rgba(13, 25, 21, 0.84);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.12);
+  transition: background 0.3s ease;
+}
+
+.brand {
+  transition: transform 0.25s ease, text-shadow 0.25s ease;
+}
+
+.brand:hover {
+  transform: translateY(-1px);
+  text-shadow: 0 0 24px rgba(138, 197, 173, 0.25);
+}
+
+.main-nav a,
+.main-nav button {
+  position: relative;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.main-nav a:not(.active)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -10px;
+  height: 1px;
+  background: var(--emerald-light);
+  transition: right 0.25s ease;
+}
+
+.main-nav a:not(.active):hover::after {
+  right: 0;
+}
+
+.account-register {
+  border-radius: 6px;
+  background: rgba(63, 143, 108, 0.1);
+  transition: all 0.25s ease;
+}
+
+.account-register:hover {
+  background: rgba(63, 143, 108, 0.22);
+  box-shadow: 0 0 22px rgba(64, 168, 141, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Homepage hero */
+
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  border-bottom-color: rgba(164, 211, 180, 0.12);
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  left: -250px;
+  bottom: -280px;
+  border: 1px solid rgba(147, 204, 165, 0.08);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 45px rgba(147, 204, 165, 0.018),
+    0 0 0 90px rgba(147, 204, 165, 0.014);
+  pointer-events: none;
+}
+
+.hero-copy h1 {
+  text-wrap: balance;
+  text-shadow: 0 10px 45px rgba(0, 0, 0, 0.2);
+}
+
+.hero-copy h1 span {
+  background: linear-gradient(110deg, #d0e5d3, #80b99a 55%, #b0d2b4);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+  max-width: 480px;
+}
+
+.hero-background-glow {
+  opacity: 0.85;
+  filter: blur(10px);
+}
+
+.artwork-frame {
+  border-radius: 12px;
+  border-color: rgba(185, 225, 196, 0.24);
+  box-shadow:
+    0 35px 100px rgba(0, 0, 0, 0.4),
+    0 0 55px rgba(57, 143, 104, 0.08),
+    inset 0 0 90px rgba(108, 191, 151, 0.07);
+  transform: perspective(1000px) rotateY(-3deg);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.artwork-frame:hover {
+  transform: perspective(1000px) rotateY(0deg) translateY(-5px);
+  box-shadow:
+    0 45px 110px rgba(0, 0, 0, 0.45),
+    0 0 65px rgba(57, 143, 104, 0.13);
+}
+
+.artwork-orbit {
+  animation: cmOrbit 28s linear infinite;
+}
+
+.orbit-two {
+  animation-direction: reverse;
+  animation-duration: 38s;
+}
+
+.floating-note {
+  border-radius: 10px;
+  background: rgba(19, 42, 33, 0.88);
+  border-color: rgba(180, 220, 190, 0.24);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+  animation: cmFloat 5s ease-in-out infinite;
+}
+
+/* Buttons and search */
+
+.search-form,
+.recommendation-input-wrap {
+  border-radius: 10px;
+  background: rgba(25, 45, 37, 0.88);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+}
+
+.search-form button,
+.recommendation-input-wrap button,
+.primary-link-button {
+  border-radius: 7px;
+  background: linear-gradient(135deg, #347e68, #286c55);
+  box-shadow: 0 7px 20px rgba(37, 115, 83, 0.15);
+}
+
+.search-form button:hover:not(:disabled),
+.recommendation-input-wrap button:hover:not(:disabled),
+.primary-link-button:hover {
+  background: linear-gradient(135deg, #48a17e, #347e68);
+  box-shadow: 0 10px 28px rgba(55, 153, 110, 0.2);
+}
+
+/* Sections */
+
+.discovery-section,
+.results-section,
+.recommendations-section {
+  position: relative;
+}
+
+.discovery-section,
+.results-section {
+  border-bottom-color: rgba(164, 211, 180, 0.1);
+}
+
+.section-heading h2,
+.inner-page > .section-heading h2 {
+  text-wrap: balance;
+}
+
+.section-kicker,
+.eyebrow {
+  text-shadow: 0 0 20px rgba(138, 197, 173, 0.15);
+}
+
+.discovery-chip {
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(35, 59, 48, 0.76), rgba(22, 41, 34, 0.72));
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.discovery-chip:hover:not(:disabled) {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18), 0 0 22px rgba(64, 168, 141, 0.08);
+}
+
+/* Movie cards */
+
+.movie-card {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+}
+
+.movie-poster {
+  border-radius: 10px;
+  border-color: rgba(185, 220, 193, 0.17);
+  background: #172820;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+  isolation: isolate;
+}
+
+.movie-poster::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(transparent, rgba(8, 20, 15, 0.34));
+  transition: opacity 0.3s ease;
+}
+
+.movie-card-button:hover .movie-poster::after {
+  opacity: 1;
+}
+
+.movie-card-button:hover .movie-poster {
+  border-color: rgba(145, 211, 166, 0.38);
+  box-shadow:
+    0 25px 55px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(64, 168, 141, 0.08);
+}
+
+.movie-info h3 {
+  transition: color 0.25s ease;
+}
+
+.movie-card-button:hover + .movie-info h3,
+.movie-card:hover .movie-info h3 {
+  color: #b9ddc3;
+}
+
+.movie-info p {
+  line-height: 1.7;
+}
+
+.movie-rating {
+  padding: 4px 6px;
+  border: 1px solid rgba(205, 219, 156, 0.13);
+  border-radius: 5px;
+  background: rgba(175, 194, 118, 0.06);
+}
+
+.poster-view {
+  border-radius: 6px;
+  backdrop-filter: blur(12px);
+}
+
+/* Recommendation page */
+
+.recommendations-section {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(57, 137, 102, 0.12), transparent 40%),
+    linear-gradient(180deg, rgba(22, 43, 34, 0.65), rgba(16, 27, 25, 0.2));
+}
+
+.recommendation-caption {
+  letter-spacing: 0.5px;
+}
+
+.recommendation-match {
+  border-radius: 6px;
+  background: rgba(15, 37, 28, 0.9);
+  border-color: rgba(177, 218, 187, 0.32);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Inner pages */
+
+.inner-page {
+  position: relative;
+}
+
+.inner-page > .section-heading {
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(164, 211, 180, 0.12);
+}
+
+.page-search-form {
+  padding: 18px;
+  border: 1px solid var(--cm-glass-border);
+  border-radius: 12px;
+  background: var(--cm-glass);
+  box-shadow: var(--cm-deep-shadow);
+}
+
+.page-results-heading {
+  color: #9fb5a5;
+}
+
+.empty-watchlist {
+  border-color: var(--cm-glass-border);
+  border-radius: 14px;
+  box-shadow: var(--cm-deep-shadow);
+}
+
+.empty-watchlist > span {
+  text-shadow: 0 0 35px rgba(138, 197, 173, 0.3);
+}
+
+/* Watchlist buttons */
+
+.watchlist-remove {
+  border-radius: 7px;
+}
+
+.watchlist-remove:hover {
+  transform: translateY(-1px);
+}
+
+/* Movie details */
+
+.details-page {
+  position: relative;
+}
+
+.details-hero {
+  border-radius: 14px;
+  border-color: rgba(174, 211, 187, 0.2);
+  background:
+    radial-gradient(ellipse at 12% 50%, rgba(51, 137, 98, 0.25), transparent 50%),
+    linear-gradient(125deg, #1a3429, #101d19 75%);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+}
+
+.details-art {
+  border-radius: 10px;
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.details-art:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: 0 35px 75px rgba(0, 0, 0, 0.5);
+}
+
+.details-content h1 {
+  text-wrap: balance;
+}
+
+.details-meta span {
+  border-radius: 6px;
+  background: rgba(18, 43, 32, 0.76);
+}
+
+.details-meta .rating-pill {
+  background: rgba(169, 193, 120, 0.08);
+}
+
+.back-button {
+  border-radius: 7px;
+}
+
+/* Authentication */
+
+.auth-card {
+  border-radius: 15px;
+  border-color: rgba(160, 203, 180, 0.22);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(75, 151, 111, 0.13), transparent 45%),
+    linear-gradient(145deg, rgba(31, 58, 47, 0.96), rgba(16, 32, 27, 0.98));
+  box-shadow:
+    0 35px 100px rgba(0, 0, 0, 0.35),
+    0 0 50px rgba(50, 126, 88, 0.06);
+}
+
+/* Footer */
+
+.site-footer {
+  position: relative;
+  border-top: 1px solid rgba(164, 211, 180, 0.08);
+  background: rgba(10, 21, 17, 0.28);
+}
+
+.footer-brand {
+  transition: opacity 0.25s ease;
+}
+
+.footer-brand:hover {
+  opacity: 0.8;
+}
+
+/* General interaction polish */
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled) {
+  transition:
+    transform 0.22s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+::selection {
+  background: rgba(91, 177, 133, 0.42);
+  color: white;
+}
+
+/* Animations */
+
+@keyframes cmFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes cmOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive refinements */
+
+@media (min-width: 1500px) {
+  .hero-section {
+    padding-left: 11%;
+    padding-right: 11%;
+  }
+
+  .discovery-section,
+  .results-section,
+  .recommendations-section {
+    padding-left: 11%;
+    padding-right: 11%;
+  }
+}
+
+@media (max-width: 750px) {
+  .site-header {
+    backdrop-filter: blur(18px);
+  }
+
+  .artwork-frame {
+    transform: none;
+  }
+
+  .artwork-frame:hover {
+    transform: translateY(-3px);
+  }
+
+  .floating-note {
+    animation: none;
+  }
+
+  .page-search-form {
+    padding: 12px;
+  }
+
+  .details-hero {
+    border-radius: 11px;
+  }
+
+  .movie-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 430px) {
+  .hero-section::before {
+    display: none;
+  }
+
+  .artwork-frame {
+    border-radius: 9px;
+  }
+
+  .movie-poster {
+    border-radius: 7px;
+  }
+
+  .inner-page > .section-heading {
+    padding-bottom: 18px;
+  }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .artwork-orbit,
+  .orbit-two,
+  .floating-note {
+    animation: none !important;
+  }
+
+  .artwork-frame,
+  .movie-card,
+  .movie-poster,
+  .details-art {
+    transition: none !important;
+  }
+}
