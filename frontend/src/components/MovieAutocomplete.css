@@ -53,3 +53,238 @@
   right: 0;
   z-index: 200;
 }
+
+
+/* =========================================================
+   CINEMATCH AUTOCOMPLETE — FINAL LAYERING + RESPONSIVE POLISH
+   ========================================================= */
+.explore-search,
+.search-form.explore-search,
+.page-search-form.explore-search {
+  position: relative !important;
+  z-index: 120 !important;
+  isolation: auto !important;
+  overflow: visible !important;
+  contain: none !important;
+}
+.explore-search > .movie-autocomplete,
+.explore-search .explore-autocomplete {
+  position: relative !important;
+  display: flex;
+  flex: 1 1 0%;
+  align-items: stretch;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  z-index: 121 !important;
+}
+.explore-search .movie-autocomplete-control {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+.explore-search .movie-autocomplete-control input {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  color: var(--text, #f4fff6) !important;
+  box-shadow: none !important;
+}
+.explore-search .movie-autocomplete-control input:focus {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.explore-search .movie-autocomplete-menu {
+  position: absolute !important;
+  top: calc(100% + 13px) !important;
+  left: -1px !important;
+  right: -1px !important;
+  z-index: 9999 !important;
+}
+
+/* Homepage search: match CineMatch's emerald liquid-glass visual system. */
+.home-movie-autocomplete {
+  position: relative;
+  display: block;
+  width: min(100%, 680px);
+  margin: 24px 0 16px;
+  z-index: 80;
+}
+.home-movie-autocomplete .movie-autocomplete-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 7px;
+  border: 1px solid rgba(224,255,231,.42);
+  border-radius: 16px;
+  background: linear-gradient(135deg,rgba(171,233,185,.18),rgba(59,135,77,.13) 48%,rgba(8,47,28,.28));
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.19),0 12px 35px rgba(0,0,0,.18),0 0 24px rgba(78,205,123,.10);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+}
+.home-movie-autocomplete .movie-autocomplete-control input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 15px;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 10px;
+  background: rgba(4,35,23,.22) !important;
+  color: #f1fff3 !important;
+  font: inherit;
+  font-size: 14px;
+  box-shadow: none !important;
+}
+.home-movie-autocomplete .movie-autocomplete-control input::placeholder {
+  color: rgba(224,245,229,.62);
+}
+.home-movie-autocomplete .movie-autocomplete-submit {
+  flex: 0 0 auto;
+  min-height: 43px;
+  padding: 0 22px;
+  border: 1px solid rgba(220,255,228,.34);
+  border-radius: 11px;
+  background: linear-gradient(135deg,#baf3c8,#70d99b);
+  color: #092719;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: transform .18s ease,filter .18s ease;
+}
+.home-movie-autocomplete .movie-autocomplete-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.home-movie-autocomplete .movie-autocomplete-submit:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+.home-movie-autocomplete .movie-autocomplete-menu {
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  z-index: 9999;
+}
+
+.movie-autocomplete { isolation: auto; }
+.movie-autocomplete-menu {
+  position: absolute;
+  z-index: 9999;
+  overflow: hidden;
+  border: 1px solid rgba(195,244,208,.22);
+  border-radius: 16px;
+  background: rgba(7,19,15,.97);
+  box-shadow: 0 24px 70px rgba(0,0,0,.48),0 0 28px rgba(72,190,112,.10);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+.movie-autocomplete-option {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  background: transparent;
+  color: #f2fff4;
+  text-align: left;
+  cursor: pointer;
+  transition: background .16s ease;
+}
+.movie-autocomplete-option:last-child { border-bottom: 0; }
+.movie-autocomplete-option:hover,
+.movie-autocomplete-option.is-active { background: rgba(126,220,155,.12); }
+.movie-autocomplete-poster {
+  position: relative;
+  display: block;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 58px;
+  overflow: hidden;
+  border: 1px solid rgba(220,255,228,.14);
+  border-radius: 7px;
+  background: linear-gradient(145deg,#1c3a2c,#101b17);
+}
+.movie-autocomplete-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.movie-autocomplete-poster-fallback {
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  color: rgba(224,255,230,.7);
+  font-size: 11px;
+  font-weight: 800;
+}
+.movie-autocomplete-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.movie-autocomplete-copy strong {
+  overflow: hidden;
+  color: #f4fff6;
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.movie-autocomplete-copy small {
+  overflow: hidden;
+  color: rgba(221,239,225,.62);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.movie-autocomplete-copy small span { padding: 0 6px; color: rgba(221,239,225,.36); }
+.movie-autocomplete-arrow { color: rgba(202,245,211,.7); font-size: 17px; }
+.movie-autocomplete-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 14px 16px;
+  color: rgba(229,246,233,.76);
+  font-size: 12px;
+}
+.movie-autocomplete-spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(195,244,208,.25);
+  border-top-color: #9be8ae;
+  border-radius: 50%;
+  animation: cineAutocompleteSpin .7s linear infinite;
+}
+@keyframes cineAutocompleteSpin { to { transform: rotate(360deg); } }
+@media (max-width:700px) {
+  .home-movie-autocomplete { width: 100%; }
+  .home-movie-autocomplete .movie-autocomplete-control { min-height: 54px; }
+  .home-movie-autocomplete .movie-autocomplete-submit { padding: 0 13px; }
+  .movie-autocomplete-option { gap: 10px; padding: 9px 11px; }
+}
+.explore-page { position: relative; }
+.explore-page .explore-search { margin-bottom: 28px; }
+.explore-page .explore-filter-panel,
+.explore-page .page-results-heading,
+.explore-page .movie-grid { position: relative; z-index: 1; }
