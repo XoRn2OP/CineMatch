@@ -288,3 +288,64 @@
 .explore-page .explore-filter-panel,
 .explore-page .page-results-heading,
 .explore-page .movie-grid { position: relative; z-index: 1; }
+/* =====================================================
+   EXPLORE AUTOCOMPLETE — DARK PREMIUM DROPDOWN
+   Homepage styling remains unchanged.
+   ===================================================== */
+
+.explore-search .movie-autocomplete-menu {
+  background: rgba(5, 19, 14, 0.98) !important;
+  border: 1px solid rgba(170, 224, 185, 0.2) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45) !important;
+  overflow: hidden !important;
+}
+
+.explore-search .movie-autocomplete-option {
+  display: flex !important;
+  width: 100% !important;
+  min-height: 76px !important;
+  padding: 10px 14px !important;
+  background: transparent !important;
+  color: #f2fff4 !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 0 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.explore-search .movie-autocomplete-option:last-child {
+  border-bottom: 0 !important;
+}
+
+.explore-search .movie-autocomplete-option:hover,
+.explore-search .movie-autocomplete-option.is-active {
+  background: rgba(126, 220, 155, 0.10) !important;
+  color: #ffffff !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+.explore-search .movie-autocomplete-copy strong {
+  color: #f4fff6 !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+}
+
+.explore-search .movie-autocomplete-copy small {
+  color: rgba(221, 239, 225, 0.65) !important;
+  font-size: 11px !important;
+}
+
+.explore-search .movie-autocomplete-arrow {
+  color: rgba(202, 245, 211, 0.65) !important;
+}
+
+.explore-search .movie-autocomplete-poster {
+  flex: 0 0 43px !important;
+  width: 43px !important;
+  height: 58px !important;
+  border-radius: 7px !important;
+}
