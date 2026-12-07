@@ -640,12 +640,11 @@ function ExplorePage() {
       >
         <span className="search-icon">⌕</span>
 
-        <input
-          type="search"
-          placeholder="Search by movie title..."
+        <MovieAutocomplete
+          className="explore-autocomplete"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          aria-label="Search movies"
+          onChange={setQuery}
+          placeholder="Search by movie title..."
         />
 
         {query && (

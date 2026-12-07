@@ -14,3 +14,42 @@
 .movie-autocomplete-arrow{color:rgba(226,226,232,.55);font-size:16px}
 .movie-autocomplete-status{padding:16px;color:rgba(235,235,240,.65);font-size:12px}
 @media(max-width:600px){.movie-autocomplete-control{gap:7px}.movie-autocomplete-option{gap:10px;padding:9px 11px}}
+
+
+/* Explore page integration */
+.explore-search {
+  position: relative;
+  z-index: 40;
+  overflow: visible;
+}
+.explore-search .explore-autocomplete {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  z-index: 41;
+}
+.explore-search .explore-autocomplete .movie-autocomplete-control {
+  height: 100%;
+}
+.explore-search .explore-autocomplete input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+.explore-search .explore-autocomplete input:focus {
+  outline: 0;
+  box-shadow: none;
+}
+.explore-search .movie-autocomplete-menu {
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  z-index: 200;
+}
