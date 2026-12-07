@@ -8,6 +8,7 @@ import "./HomeDiscovery.css";
 import "../CineMatchGlass.css";
 import MovieCarousel from "./MovieCarousel";
 import FeaturedMovie from "./FeaturedMovie";
+import MovieAutocomplete from "./MovieAutocomplete";
 import getPosterUrl from "../services/posters";
 
 // ==========================================
@@ -246,6 +247,13 @@ export default function HomeDiscovery() {
             of films and discover what deserves your next
             movie night.
           </p>
+
+          <MovieAutocomplete
+            className="home-movie-autocomplete"
+            placeholder="Search any movie..."
+            showSearchButton
+            onSearch={(term) => navigate(`/explore?q=${encodeURIComponent(term)}`)}
+          />
 
           <button
             className="primary-link-button"

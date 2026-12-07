@@ -16,6 +16,7 @@ import {
 import api from "./services/api";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import AuthPage from "./pages/AuthPage";
+import MovieAutocomplete from "./components/MovieAutocomplete";
 
 import "./App.css";
 import "./CineMatchPolish.css";
@@ -323,6 +324,12 @@ function HomePage() {
             and discover what deserves your next movie night.
           </p>
 
+          <MovieAutocomplete
+            className="home-movie-autocomplete"
+            placeholder="Search any movie..."
+            showSearchButton
+            onSearch={(term) => navigate(`/explore?q=${encodeURIComponent(term)}`)}
+          />
           <button
             className="primary-link-button"
             onClick={() => navigate("/explore")}

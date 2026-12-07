@@ -1,0 +1,16 @@
+.movie-autocomplete{position:relative;width:100%;min-width:0;z-index:30}
+.movie-autocomplete-control{display:flex;align-items:stretch;gap:10px;width:100%;min-width:0}
+.movie-autocomplete-control input{flex:1;min-width:0;width:100%}
+.movie-autocomplete-menu{position:absolute;z-index:100;top:calc(100% + 10px);left:0;right:0;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(15,17,25,.97);box-shadow:0 22px 60px rgba(0,0,0,.42);backdrop-filter:blur(22px)}
+.movie-autocomplete-option{display:flex;align-items:center;gap:13px;width:100%;padding:10px 14px;border:0;border-bottom:1px solid rgba(255,255,255,.07);background:transparent;color:inherit;text-align:left;cursor:pointer;transition:background 150ms ease}
+.movie-autocomplete-option:last-child{border-bottom:0}
+.movie-autocomplete-option:hover,.movie-autocomplete-option.is-active{background:rgba(255,255,255,.08)}
+.movie-autocomplete-poster{display:grid;flex:0 0 42px;width:42px;height:58px;place-items:center;overflow:hidden;border-radius:7px;background:linear-gradient(145deg,#292d3c,#151720);color:rgba(255,255,255,.55);font-size:12px;font-weight:800}
+.movie-autocomplete-poster img{width:100%;height:100%;object-fit:cover}
+.movie-autocomplete-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.movie-autocomplete-copy strong{overflow:hidden;color:#f5f4f1;font-size:13px;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
+.movie-autocomplete-copy small{overflow:hidden;color:rgba(226,226,232,.58);font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.movie-autocomplete-copy small span{padding:0 4px;color:rgba(226,226,232,.35)}
+.movie-autocomplete-arrow{color:rgba(226,226,232,.55);font-size:16px}
+.movie-autocomplete-status{padding:16px;color:rgba(235,235,240,.65);font-size:12px}
+@media(max-width:600px){.movie-autocomplete-control{gap:7px}.movie-autocomplete-option{gap:10px;padding:9px 11px}}
